@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
-
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | Nagano</title>
@@ -29,6 +28,25 @@
         var silentAudioEl = null;
         var silentWavDataUri = null;
         var narrationPriming = false;
+        var introVideoPriming = false;
+        var silentMp4DataUri = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAVobW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAADIAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAjl0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAAoAAAAAAABAAAAAAGxbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAyAAAAAgBVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABXG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAARxzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAe/+EAFmdCwB7ZHsBEAAADAAQAAAMAyDxYuSABAAVoy4PLIAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAfZYAAH2WAAAABhzdHRzAAAAAAAAAAEAAAABAAACAAAAABxzdHNjAAAAAAAAAAEAAAABAAAAAQAAAAEAAAAUc3RzegAAAAAAAAKDAAAAAQAAABRzdGNvAAAAAAAAAAEAAAWtAAACWXRyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAIAAAAAAAAAMgAAAAAAAAAAAAAAAQEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAACRlZHRzAAAAHGVsc3QAAAAAAAAAAQAAADIAAAQAAAEAAAAAAdFtZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAAKxEAAAMnVXEAAAAAAAtaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAFNvdW5kSGFuZGxlcgAAAAF8bWluZgAAABBzbWhkAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAFAc3RibAAAAH5zdHNkAAAAAAAAAAEAAABubXA0YQAAAAAAAAABAAAAAAAAAAAAAQAQAAAAAKxEAAAAAAA2ZXNkcwAAAAADgICAJQACAASAgIAXQBUAAAAAAH0AAAAOFQWAgIAFEghW5QAGgICAAQIAAAAUYnRydAAAAAAAAH0AAAAOFQAAACBzdHRzAAAAAAAAAAIAAAADAAAEAAAAAAEAAACdAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAABAAAAAQAAAAIAAAADAAAAAQAAACRzdHN6AAAAAAAAAAAAAAAEAAAAFQAAAAQAAAAEAAAABAAAABhzdGNvAAAAAAAAAAIAAAWYAAAIMAAAABpzZ3BkAQAAAHJvbGwAAAACAAAAAf//AAAAHHNiZ3AAAAAAcm9sbAAAAAEAAAAEAAAAAQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAAAKsbWRhdN4CAExhdmM2MC4zMS4xMDIAAjBADgAAAnEGBf//bdxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0wIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDE6MHgxMTEgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTI1IHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAACmWIhAryYoAAp74BGCAHARggBwEYIAc=';
+
+        function ensureIntroVideoElement() {
+          if (!window.__naganoIntroVideoEl) {
+            var vel = document.createElement('video');
+            vel.preload = 'auto';
+            vel.crossOrigin = 'anonymous';
+            vel.playsInline = true;
+            vel.setAttribute('playsinline', 'true');
+            vel.setAttribute('webkit-playsinline', 'true');
+            vel.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-1;';
+            if (document.body) {
+              document.body.appendChild(vel);
+            }
+            window.__naganoIntroVideoEl = vel;
+          }
+          return window.__naganoIntroVideoEl;
+        }
 
         function buildSilentWavDataUri() {
           if (silentWavDataUri) return silentWavDataUri;
@@ -161,6 +179,46 @@
               }
             } catch (_) {}
 
+            if (window.__naganoIntroVideoPendingPlay && typeof window.__naganoRetryIntroVideoPlay === 'function') {
+              try { window.__naganoRetryIntroVideoPlay(); } catch (_) {}
+            } else if (!window.__naganoIntroVideoUnlocked && !window.__naganoIntroVideoActive && !introVideoPriming && document.body) {
+              try {
+                var vel = ensureIntroVideoElement();
+                introVideoPriming = true;
+                vel.loop = false;
+                vel.muted = false;
+                vel.removeAttribute('muted');
+                vel.volume = 0.001;
+                vel.src = silentMp4DataUri;
+                var vp = vel.play();
+                if (vp && typeof vp.then === 'function') {
+                  vp.then(function() {
+                    introVideoPriming = false;
+                    window.__naganoIntroVideoUnlocked = true;
+                    if (!window.__naganoIntroVideoActive) {
+                      try { vel.pause(); } catch (_) {}
+                      vel.muted = false;
+                      vel.removeAttribute('muted');
+                      vel.volume = 1.0;
+                    }
+                  }).catch(function() {
+                    introVideoPriming = false;
+                  });
+                } else {
+                  introVideoPriming = false;
+                  window.__naganoIntroVideoUnlocked = true;
+                  if (!window.__naganoIntroVideoActive) {
+                    try { vel.pause(); } catch (_) {}
+                    vel.muted = false;
+                    vel.removeAttribute('muted');
+                    vel.volume = 1.0;
+                  }
+                }
+              } catch (_) {
+                introVideoPriming = false;
+              }
+            }
+
             if (window.__naganoNarrationPendingPlay && typeof window.__naganoRetryNarrationPlay === 'function') {
               try { window.__naganoRetryNarrationPlay(); } catch (_) {}
             } else if (!window.__naganoNarrationUnlocked && !window.__naganoNarrationActive && !narrationPriming) {
@@ -234,6 +292,14 @@
             }
           } else {
             unlockAndResumeAudio(false);
+            if (window.__naganoIntroVideoActive && window.__naganoIntroVideoEl && window.__naganoIntroVideoEl.paused && !window.__naganoIntroVideoEl.ended) {
+              try {
+                var vrp = window.__naganoIntroVideoEl.play();
+                if (vrp && typeof vrp.catch === 'function') {
+                  vrp.catch(function() { window.__naganoIntroVideoPendingPlay = true; });
+                }
+              } catch (_) {}
+            }
             if (window.__naganoNarrationActive && window.__naganoNarrationEl && window.__naganoNarrationEl.paused && !window.__naganoNarrationEl.ended) {
               try {
                 var rp = window.__naganoNarrationEl.play();
@@ -369,11 +435,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/OfficialWebGL-20261222-191425-397.loader.js";
+      var loaderUrl = buildUrl + "/Test1PreVideo-20261229-175811-511.loader.js";
       var config = {
-        dataUrl: buildUrl + "/OfficialWebGL-20261222-191425-397.data.unityweb",
-        frameworkUrl: buildUrl + "/OfficialWebGL-20261222-191425-397.framework.js.unityweb",
-        codeUrl: buildUrl + "/OfficialWebGL-20261222-191425-397.wasm.unityweb",
+        dataUrl: buildUrl + "/Test1PreVideo-20261229-175811-511.data.unityweb",
+        frameworkUrl: buildUrl + "/Test1PreVideo-20261229-175811-511.framework.js.unityweb",
+        codeUrl: buildUrl + "/Test1PreVideo-20261229-175811-511.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Nagano",
